@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "/home/jayr/assignment/csharp-assignment/RestApi/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.RestApi.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.RestApi.props",
+      "PackagePath": "build\\RestApi.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.RestApi.props",
+      "PackagePath": "buildMultiTargeting\\RestApi.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.RestApi.props",
+      "PackagePath": "buildTransitive\\RestApi.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

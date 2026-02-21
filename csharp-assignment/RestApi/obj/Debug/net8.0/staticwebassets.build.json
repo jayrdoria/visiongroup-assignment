@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "RKXwif/jOYsSm4VmTZUcPGb+gwkdFMN8fnntuKczCbE=",
+  "Source": "RestApi",
+  "BasePath": "_content/RestApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "RestApi/wwwroot",
+      "Source": "RestApi",
+      "ContentRoot": "/home/jayr/assignment/csharp-assignment/RestApi/wwwroot/",
+      "BasePath": "_content/RestApi",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/home/jayr/assignment/csharp-assignment/RestApi/wwwroot/index.html",
+      "SourceId": "RestApi",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/jayr/assignment/csharp-assignment/RestApi/wwwroot/",
+      "BasePath": "_content/RestApi",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    }
+  ]
+}

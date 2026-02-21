@@ -1,0 +1,21 @@
+services:
+  express-app:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    volumes:
+      - ./express-template:/app
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    command: node index.js
+
+  vue-app:
+    image: node:22-bookworm-slim
+    working_dir: /app/apps
+    volumes:
+      - ./vue-antd-template:/app
+    ports:
+      - "8080:8080"
+    command: npx vite --config web-sample/vite.config.js --mode development --host 0.0.0.0

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Items REST API</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      padding: 32px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ccc;
+    }
+    .dot.healthy { background: #22c55e; }
+    .dot.unhealthy { background: #ef4444; }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"], input[type="number"] {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: #6366f1; }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+
+    .btn-primary   { background: #6366f1; color: white; }
+    .btn-danger    { background: #ef4444; color: white; padding: 6px 12px; font-size: 0.8rem; }
+    .btn-warning   { background: #f59e0b; color: white; padding: 6px 12px; font-size: 0.8rem; }
+    .btn-secondary { background: #e5e7eb; color: #333; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.92rem;
+    }
+
+    th {
+      color: #888;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td:last-child { display: flex; gap: 6px; }
+
+    .empty-state {
+      text-align: center;
+      color: #aaa;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e1e2e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Edit inline row */
+    .edit-input {
+      padding: 6px 10px;
+      border: 1px solid #6366f1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Items REST API</h1>
+<div class="status-bar">
+  <div class="dot" id="healthDot"></div>
+  <span id="healthText">Checking health...</span>
+</div>
+
+<!-- Add Item -->
+<div class="card">
+  <h2>Add New Item</h2>
+  <div class="form-row">
+    <input type="text" id="newName" placeholder="Item name..." />
+    <button class="btn-primary" onclick="createItem()">Add Item</button>
+  </div>
+</div>
+
+<!-- Items Table -->
+<div class="card">
+  <h2>All Items</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:60px">ID</th>
+        <th>Name</th>
+        <th style="width:150px">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="itemsBody">
+      <tr><td colspan="3" class="empty-state">Loading...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API = '/api/items';
+
+  async function fetchItems() {
+    const res = await fetch(API);
+    const items = await res.json();
+    renderItems(items);
+  }
+
+  function renderItems(items) {
+    const tbody = document.getElementById('itemsBody');
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="3" class="empty-state">No items yet. Add one above!</td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map(item => `
+      <tr id="row-${item.id}">
+        <td>${item.id}</td>
+        <td id="name-${item.id}">${item.name}</td>
+        <td>
+          <button class="btn-warning" onclick="startEdit(${item.id}, '${item.name.replace(/'/g, "\\'")}')">Edit</button>
+          <button class="btn-danger" onclick="deleteItem(${item.id})">Delete</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function createItem() {
+    const input = document.getElementById('newName');
+    const name = input.value.trim();
+    if (!name) return toast('Please enter a name');
+
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name })
+    });
+
+    if (res.ok) {
+      input.value = '';
+      toast('Item created!');
+      fetchItems();
+    }
+  }
+
+  function startEdit(id, currentName) {
+    const nameCell = document.getElementById(`name-${id}`);
+    const row = document.getElementById(`row-${id}`);
+
+    nameCell.innerHTML = `<input class="edit-input" id="edit-input-${id}" value="${currentName}" />`;
+
+    // Replace action buttons
+    const actionCell = row.querySelector('td:last-child');
+    actionCell.innerHTML = `
+      <button class="btn-primary" style="padding:6px 12px;font-size:0.8rem" onclick="saveEdit(${id})">Save</button>
+      <button class="btn-secondary" style="padding:6px 12px;font-size:0.8rem" onclick="fetchItems()">Cancel</button>
+    `;
+
+    document.getElementById(`edit-input-${id}`).focus();
+  }
+
+  async function saveEdit(id) {
+    const input = document.getElementById(`edit-input-${id}`);
+    const name = input.value.trim();
+    if (!name) return toast('Name cannot be empty');
+
+    const res = await fetch(`${API}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name })
+    });
+
+    if (res.ok) {
+      toast('Item updated!');
+      fetchItems();
+    } else {
+      toast('Item not found');
+    }
+  }
+
+  async function deleteItem(id) {
+    const res = await fetch(`${API}/${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      toast('Item deleted');
+      fetchItems();
+    }
+  }
+
+  async function checkHealth() {
+    try {
+      const res = await fetch('/health');
+      const data = await res.json();
+      document.getElementById('healthDot').className = 'dot healthy';
+      document.getElementById('healthText').textContent = `API healthy — ${new Date(data.timestamp).toLocaleTimeString()}`;
+    } catch {
+      document.getElementById('healthDot').className = 'dot unhealthy';
+      document.getElementById('healthText').textContent = 'API unreachable';
+    }
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  // Allow pressing Enter to add item
+  document.getElementById('newName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') createItem();
+  });
+
+  // Init
+  checkHealth();
+  fetchItems();
+</script>
+</body>
+</html>

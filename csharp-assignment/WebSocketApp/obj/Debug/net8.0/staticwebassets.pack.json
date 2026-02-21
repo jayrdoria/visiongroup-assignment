@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "/home/jayr/assignment/csharp-assignment/WebSocketApp/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.WebSocketApp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.WebSocketApp.props",
+      "PackagePath": "build\\WebSocketApp.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.WebSocketApp.props",
+      "PackagePath": "buildMultiTargeting\\WebSocketApp.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.WebSocketApp.props",
+      "PackagePath": "buildTransitive\\WebSocketApp.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

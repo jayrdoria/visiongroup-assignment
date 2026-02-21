@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "qGX80XyZjYuq6t1fsMgIblyCJ5dkaiE2DJIA0JUk2Wo=",
+  "Source": "WebSocketApp",
+  "BasePath": "_content/WebSocketApp",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "WebSocketApp/wwwroot",
+      "Source": "WebSocketApp",
+      "ContentRoot": "/home/jayr/assignment/csharp-assignment/WebSocketApp/wwwroot/",
+      "BasePath": "_content/WebSocketApp",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/home/jayr/assignment/csharp-assignment/WebSocketApp/wwwroot/index.html",
+      "SourceId": "WebSocketApp",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/jayr/assignment/csharp-assignment/WebSocketApp/wwwroot/",
+      "BasePath": "_content/WebSocketApp",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/index.html"
+    }
+  ]
+}
